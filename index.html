@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0f0f70">
+  <meta name="description" content="에너지와 지속가능 경영의 기초 10개 주제, 50문제를 카드로 풀고 선지별 해설과 정답 근거를 확인하세요.">
+  <title>에너지와 지속가능 경영의 기초 | 카드 학습</title>
+  <link rel="canonical" href="https://fundamentals-of-energy-and-sustainable-management.vercel.app/">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="records.js" defer></script>
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#study">문제로 이동</a>
+  <header class="mast"><div class="mast-inner">
+    <a class="brand" href="./" aria-label="에너지와 지속가능 경영의 기초 홈">
+      <img class="department-logo logo-light" src="assets/energy-resources-engineering-light.png" width="720" height="240" alt="서울대학교 에너지자원공학과">
+      <img class="department-logo logo-dark" src="assets/energy-resources-engineering-dark.png" width="720" height="240" alt="서울대학교 에너지자원공학과">
+      <span>에너지와 지속가능 경영의 기초</span>
+    </a>
+    <div class="tools"><nav class="seg" aria-label="학습 모드">
+      <button id="study-mode" type="button" aria-pressed="true">카드 학습</button><button id="review-mode" type="button" aria-pressed="false">오답노트 <span id="miss-count">0</span></button>
+    </nav><button type="button" class="theme" data-theme-toggle role="switch" aria-label="다크 모드" aria-checked="false"><span>다크 모드</span><i aria-hidden="true"></i></button></div>
+  </div></header>
+  <div class="layout">
+    <aside aria-label="학습할 주제"><div class="aside-title"><h2>학습 주제</h2><span>10</span></div>
+      <nav id="topics" aria-label="주제 목록"></nav>
+      <label class="mobile-topics">학습 주제 <select id="topic-picker"></select></label>
+    </aside>
+    <main id="study" tabindex="-1">
+      <div class="page-top"><h1 id="page-title" tabindex="-1">카드 학습</h1><span id="scope-name">전체 주제</span></div>
+      <div class="deck-tools" id="deck-tools" hidden>
+        <button class="action subtle" type="button" id="shuffle-all">전체 문제 섞기</button>
+        <button class="action subtle" type="button" id="restart-deck">처음부터 다시 풀기</button>
+      </div>
+      <div id="progress-wrap"><div class="progress-caption"><span>학습 진행</span><span><b id="progress-now">0</b> / <span id="progress-total">50</span>문제</span></div><progress id="progress" max="50" value="0" aria-label="학습 진행"></progress></div>
+      <section class="paper" id="notebook" aria-label="틀린 문제 목록" hidden>
+        <div class="notebook-tools"><label for="mistake-filter">표시할 문제 <select id="mistake-filter">
+          <option value="all">모든 오답</option><option value="pending">복습할 문제</option><option value="resolved">다시 맞힌 문제</option>
+        </select></label><button class="action primary" type="button" id="review-list">목록 다시 풀기</button></div>
+        <p id="notebook-empty" hidden></p><ol id="mistake-list" class="mistake-list"></ol>
+      </section>
+      <div id="loading" role="status">문제를 불러오는 중입니다.</div>
+      <section class="paper" id="card" aria-labelledby="question" hidden>
+        <div class="card-top"><div class="card-topic"><span id="topic-no"></span><span class="vline"></span><span id="topic-label"></span></div><span id="uncertain" hidden>예상 답안</span></div>
+        <div class="question-row"><span class="qnum" id="qnum" aria-hidden="true">Q.01</span><h2 id="question" tabindex="-1"></h2></div>
+        <div id="choices" class="choices" role="group" aria-label="답 고르기"></div>
+        <div id="feedback" hidden><strong id="feedback-head"></strong><p id="feedback-body"></p></div>
+        <div class="card-bottom">
+          <button type="button" class="action subtle" id="show-explanation"><span class="book" aria-hidden="true"></span>해설과 정답 근거 보기</button>
+          <div class="answer-actions"><button type="button" class="action subtle" id="try-again" hidden>다시 풀기</button><button type="button" class="action primary" id="next" hidden>다음 문제 →</button></div>
+        </div>
+      </section>
+      <div class="under" id="card-nav" hidden><button class="back" id="previous" type="button">← 이전 카드</button><span id="card-position"></span></div>
+      <section id="end" class="paper end" hidden><h2 id="end-title" tabindex="-1"></h2><p id="end-text"></p><div id="end-actions"></div></section>
+      <p id="storage-note" hidden>이 브라우저에서 학습 기록을 저장할 수 없습니다.</p>
+      <footer class="site-footer">
+        <nav aria-label="사이트 안내">
+          <a class="privacy-link" href="privacy.html">개인정보처리방침</a>
+          <a href="guide.html">이용안내</a>
+          <a href="guide.html#records">학습 기록 관리</a>
+          <a href="guide.html#contact">운영자 문의</a>
+          <button class="text-button" type="button" id="source-info">학습 자료</button>
+        </nav>
+        <span>개인 학습 사이트 / 산업공학과 26학번 김예준</span>
+      </footer>
+    </main>
+  </div>
+  <div class="sr" id="announcements" role="status" aria-live="polite"></div>
+  <dialog id="reader" aria-labelledby="reader-title">
+    <div class="dialog-bar"><span id="reader-meta"></span><button type="button" id="close-reader" aria-label="닫기">×</button></div>
+    <div class="dialog-body"><h2 id="reader-title"></h2><div id="reader-content"></div></div>
+  </dialog>
+  <noscript>카드 학습을 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</body></html>

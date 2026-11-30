@@ -1,0 +1,6 @@
+.vercel
+.env*
+.git
+tests
+node_modules
+
