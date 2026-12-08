@@ -14,6 +14,10 @@
 
 풀이 기록과 오답노트는 현재 브라우저에 저장됩니다. 기록 관리 화면에서 JSON 파일로 내려받거나 삭제할 수 있습니다. [학습 기록 관리](https://fundamentals-of-energy-and-sustainable-management.vercel.app/guide.html#records) / [개인정보처리방침](https://fundamentals-of-energy-and-sustainable-management.vercel.app/privacy.html)
 
+## 디자인
+
+[Campus 디자인 키트 3fb0fd7](https://github.com/sprakids/campus-design-kit/tree/3fb0fd73c1e6157cac66bb8a29d550f398370e90)의 CSS, JavaScript, 글꼴을 이 저장소의 `campus-ui/`에 함께 배포합니다. 학습 모드와 주제 목록은 이동하는 리퀴드 글래스를 사용하고, 답안 카드는 포인터 위치에서 물결이 퍼집니다. 기기에서 동작 줄이기를 켜면 정적인 선택 표시를 사용합니다. 테마와 학습 기록은 기존 브라우저 저장 키를 그대로 사용합니다.
+
 ## 로컬에서 실행하기
 
 Git과 Python 3가 설치된 환경에서 다음 명령을 실행하세요. HTML, CSS, JavaScript로 구성된 정적 사이트이므로 Python 기본 웹 서버로 실행할 수 있습니다.

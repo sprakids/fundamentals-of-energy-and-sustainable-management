@@ -15,7 +15,7 @@
       root.classList.add('theme-changing'); clearTimeout(timer);
       timer = setTimeout(() => root.classList.remove('theme-changing'), 550);
     }
-    root.dataset.theme = theme; root.style.colorScheme = theme;
+    root.dataset.theme = theme; root.dataset.campusTheme = theme; root.style.colorScheme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#141515' : '#0f0f70');
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {
       button.setAttribute('aria-checked', String(theme === 'dark'));

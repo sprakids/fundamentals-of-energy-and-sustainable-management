@@ -168,7 +168,7 @@
     const placeholder = el('option','오답노트 / 주제 선택');
     placeholder.value = ''; placeholder.disabled = true; placeholder.hidden = true; $('topic-picker').append(placeholder);
     for (const t of items) {
-      const item = button('', 'topic', () => go('study',t.value));
+      const item = button('', 'topic cu-button', () => go('study',t.value));
       item.dataset.scope = t.value;
       item.append(el('span',t.idx,'idx'),el('span',t.name),el('span',String(t.count),'qty'));
       $('topics').append(item);
@@ -196,7 +196,7 @@
       const pick = state.wrongPicks[q.id];
       if (Number.isInteger(pick)) row.append(el('p','내가 고른 오답  ' + symbols[pick] + ' ' + q.choices[pick].text,'mistake-pick'));
       const actions = el('div',undefined,'mistake-actions');
-      actions.append(button('이 문제 다시 풀기','action subtle',()=>startReview([q.id])),button('해설과 정답 근거','action subtle',()=>explain(q,pick,'지난 오답')));
+      actions.append(button('이 문제 다시 풀기','action cu-button subtle',()=>startReview([q.id])),button('해설과 정답 근거','action cu-button subtle',()=>explain(q,pick,'지난 오답')));
       row.append(actions);
       return row;
     }));
@@ -239,9 +239,9 @@
       const pending = s.ids.filter(id => s.picks[id] !== undefined && undecided(byId.get(id), s.picks[id])).length;
       $('end-text').textContent = s.ids.length ? s.ids.length + '문제 중 정답 ' + correct + '개, 오답 ' + (done - correct - pending) + '개' + (pending ? ', 판단 보류 ' + pending + '개' : '') + '.' : '카드 학습에서 틀린 문제를 여기에 모아 둡니다.';
       const actions = $('end-actions'); actions.replaceChildren();
-      if (count) actions.append(button('남은 오답 ' + count + '개 복습','action primary',()=>startReview(Object.keys(state.missed))));
-      if (review || history) actions.append(button('오답노트 보기','action subtle',()=>go('notebook',state.scope)));
-      if (s.ids.length) actions.append(button('마지막 카드 보기','action subtle',()=>move(-1)));
+      if (count) actions.append(button('남은 오답 ' + count + '개 복습','action cu-button cu-button-primary primary',()=>startReview(Object.keys(state.missed))));
+      if (review || history) actions.append(button('오답노트 보기','action cu-button subtle',()=>go('notebook',state.scope)));
+      if (s.ids.length) actions.append(button('마지막 카드 보기','action cu-button subtle',()=>move(-1)));
       if (focus) $('end-title').focus({preventScroll:true});
       return;
     }
@@ -254,7 +254,7 @@
     $('qnum').textContent='Q.'+two(q.number);
     $('question').textContent=q.prompt;
     $('choices').replaceChildren(...q.choices.map((option, index) => {
-      const node=button('','choice',()=>choose(index));
+      const node=button('','choice cu-card cu-option',()=>choose(index));
       node.append(el('span',String(index+1),'choice-number'),el('span',option.text));
       node.disabled=answered;
       if (answered) {
@@ -371,12 +371,6 @@
     if(!state || !question() || $('reader').open || e.repeat || e.isComposing || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.target.closest('input,select,textarea,[contenteditable=true]')) return;
     if(/^[1-4]$/.test(e.key)){ e.preventDefault(); choose(Number(e.key)-1); }
   });
-  document.addEventListener('pointermove', event=>{
-    const item=event.target.closest?.('.choice:not(:disabled),.action.subtle');
-    if (!item || event.pointerType==='touch') return;
-    const rect=item.getBoundingClientRect();
-    item.style.setProperty('--x',(event.clientX-rect.left)+'px');item.style.setProperty('--y',(event.clientY-rect.top)+'px');
-  });
   async function start() {
     try {
       const res=await fetch('questions.json'); if(!res.ok) throw Error('bank');
@@ -385,7 +379,7 @@
       byId=new Map(all.map(q=>[q.id,q]));
       load();topicNav();render();$('loading').hidden=true;
     } catch {
-      $('loading').replaceChildren(el('p','문제를 불러오지 못했습니다.'),button('다시 불러오기','action subtle',()=>location.reload()));
+      $('loading').replaceChildren(el('p','문제를 불러오지 못했습니다.'),button('다시 불러오기','action cu-button subtle',()=>location.reload()));
     }
   }
   start();
