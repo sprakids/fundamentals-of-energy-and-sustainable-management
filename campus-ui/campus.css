@@ -1,7 +1,32 @@
+/* Fixed outlines keep UI text at the same weight in DOM and SVG renderers. */
 @font-face {
   font-family: "Campus Noto";
   src: url("./fonts/noto-sans-kr.woff2") format("woff2");
-  font-weight: 100 900;
+  font-weight: 100 349;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Campus Noto";
+  src: url("./fonts/noto-sans-kr-regular.woff2") format("woff2");
+  font-weight: 350 499;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Campus Noto";
+  src: url("./fonts/noto-sans-kr-semibold.woff2") format("woff2");
+  font-weight: 500 649;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Campus Noto";
+  src: url("./fonts/noto-sans-kr-bold.woff2") format("woff2");
+  font-weight: 650 799;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Campus Noto";
+  src: url("./fonts/noto-sans-kr.woff2") format("woff2");
+  font-weight: 800 900;
   font-display: swap;
 }
 @font-face {
