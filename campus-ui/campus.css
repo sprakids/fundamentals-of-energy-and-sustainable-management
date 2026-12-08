@@ -150,6 +150,8 @@
   border-radius: var(--cu-radius, var(--cu-control-radius));
   corner-shape: squircle;
 }
+/* Wrapping menus can follow a horizontal touch while the page still pans vertically. */
+.campus-ui .cu-group:not([data-cu-menu=scroll-x]) > .cu-button { touch-action: pan-y pinch-zoom; }
 .campus-ui .cu-group {
   --cu-radius: var(--cu-group-radius);
   display: inline-flex;
@@ -320,8 +322,13 @@
     height: 0;
     box-sizing: border-box;
     pointer-events: none;
-    border-radius: 24px;
-    corner-shape: squircle;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 150ms ease-out, visibility 0s 150ms;
+  }
+  .cu-droplet-face {
+    position: absolute;
+    inset: 0;
     overflow: hidden;
     --edge: #000, #000 48%, transparent;
     --rim-mask:
@@ -331,8 +338,6 @@
       linear-gradient(to left, var(--edge)) right / var(--rim-depth) 100% no-repeat;
     -webkit-mask: var(--rim-mask);
     mask: var(--rim-mask);
-    opacity: 0;
-    visibility: hidden;
     background:
       radial-gradient(ellipse 76% 112% at var(--light-x) var(--light-y),
         rgb(var(--glint) / .58), rgb(var(--glint) / .15) 43%, rgb(var(--glint) / .55) 54%, transparent 74%),
@@ -345,7 +350,6 @@
       inset -1px -1px 2px rgb(var(--rim) / .55),
       inset 0 -2.5px 3px rgb(var(--glint) / .42),
       0 3px 7px -3px rgb(25 40 67 / .22);
-    transition: opacity 150ms ease-out, visibility 0s 150ms;
   }
   .cu-droplet svg {
     position: absolute;
@@ -357,6 +361,7 @@
     stroke-width: 1.25px;
     filter: drop-shadow(0 1px .65px rgb(var(--glint) / .85));
   }
+  .cu-droplet .glass-edge { stroke: rgb(var(--glint) / .72); stroke-width: 1.5px; }
   .cu-droplet.visible { opacity: 1; visibility: visible; transition-delay: 0s; }
   .cu-droplet[data-cu-dark] { --glint: 255 243 212; --rim: 205 170 87; }
 
@@ -390,9 +395,9 @@
     border-color: rgb(241 202 110 / .68);
     background: radial-gradient(circle, transparent 29%, rgb(235 192 87 / .14) 47%, rgb(240 199 100 / .35) 59%, rgb(255 235 174 / .48) 65%, transparent 72%);
   }
-  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-    .campus-ui :is(a,button).cu-card:not(:disabled):not([aria-disabled=true]):hover { transform: translateY(-2px) scale(1.018); }
-    .campus-ui :is(a,button).cu-card:not(:disabled):not([aria-disabled=true]):active { transform: scale(.995); }
+  @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .campus-ui :is(a,button).cu-card[data-cu-lift] { transform: translateY(-2px) scale(1.018); }
+    .campus-ui :is(a,button).cu-card[data-cu-lift=mouse]:active { transform: scale(.995); }
   }
   @media (prefers-reduced-motion: reduce), (forced-colors: active) {
     .cu-droplet, .cu-glass-ink, [data-cu-surface=ripple]::after { display: none; }

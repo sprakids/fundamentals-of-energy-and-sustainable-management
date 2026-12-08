@@ -98,6 +98,7 @@
   window.addEventListener('pageshow', event => { if (event.persisted) restoreProgress(); });
 
   function go(mode, scope) {
+    $('topic-toggle').setAttribute('aria-expanded', 'false');
     clearTimeout(advanceTimer);
     state.mode = mode;
     state.scope = scope;
@@ -165,18 +166,13 @@
   function topicNav() {
     const items = [{value:'all', idx:'☰', name:'전체 주제', count:all.length},
       ...topics.map(t => ({value:String(t.number),idx:two(t.number),name:t.title,count:t.questions.length}))];
-    const placeholder = el('option','오답노트 / 주제 선택');
-    placeholder.value = ''; placeholder.disabled = true; placeholder.hidden = true; $('topic-picker').append(placeholder);
+    items.push({value:'random',idx:'↻',name:'전체 주제 무작위',count:all.length});
     for (const t of items) {
       const item = button('', 'topic cu-button', () => go('study',t.value));
       item.dataset.scope = t.value;
       item.append(el('span',t.idx,'idx'),el('span',t.name),el('span',String(t.count),'qty'));
       $('topics').append(item);
-      const option = el('option', t.value === 'all' ? '전체 주제' : t.idx + '. ' + t.name);
-      option.value=t.value; $('topic-picker').append(option);
     }
-    const random = el('option','전체 주제 무작위');
-    random.value = 'random'; $('topic-picker').append(random);
   }
   function notebookQuestions() {
     return all.filter(q => q.id in state.wrongPicks &&
@@ -212,7 +208,7 @@
     $('study-mode').setAttribute('aria-pressed', String(state.mode === 'study'));
     $('page-title').textContent = notebook ? '오답노트' : review ? '오답 복습' : '카드 학습';
     $('scope-name').textContent = notebook ? '전체 ' + history + '개 / 복습할 문제 ' + count + '개' : review ? '틀린 문제' : scope;
-    $('topic-picker').value = state.mode === 'study' ? state.scope : '';
+    $('topic-current').textContent = state.mode === 'study' ? scope : '주제 선택';
     for (const node of $('topics').children) node.setAttribute('aria-pressed',String(state.mode === 'study' && node.dataset.scope === state.scope));
     $('deck-tools').hidden = false;
     $('shuffle-all').textContent = random ? '남은 문제 다시 섞기' : '전체 문제 섞기';
@@ -365,7 +361,16 @@
   $('restart-deck').onclick=restartDeck;
   $('mistake-filter').onchange=e=>{state.filter=e.target.value; save(); renderNotebook();};
   $('review-list').onclick=()=>startReview(notebookQuestions().map(q=>q.id));
-  $('topic-picker').onchange=e=>go('study',e.target.value);
+  const topicToggle = $('topic-toggle');
+  topicToggle.onclick = () => {
+    topicToggle.setAttribute('aria-expanded', String(topicToggle.getAttribute('aria-expanded') !== 'true'));
+  };
+  topicToggle.parentElement.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && topicToggle.getClientRects().length && topicToggle.getAttribute('aria-expanded') === 'true') {
+      topicToggle.setAttribute('aria-expanded', 'false');
+      topicToggle.focus();
+    }
+  });
   $('try-again').onclick=retry; $('previous').onclick=()=>move(-1); $('next').onclick=()=>move(1);
   document.addEventListener('keydown',e=>{
     if(!state || !question() || $('reader').open || e.repeat || e.isComposing || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.target.closest('input,select,textarea,[contenteditable=true]')) return;

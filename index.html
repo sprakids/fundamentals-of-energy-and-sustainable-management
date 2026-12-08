@@ -29,8 +29,10 @@
   </div></header>
   <div class="layout">
     <aside aria-label="학습할 주제"><div class="aside-title"><h2>학습 주제</h2><span>10</span></div>
+      <button id="topic-toggle" class="cu-button" type="button" aria-expanded="false" aria-controls="topics">
+        학습 주제 <strong id="topic-current">전체 주제</strong><span class="topic-chevron" aria-hidden="true"></span>
+      </button>
       <nav id="topics" class="cu-group" data-cu-menu="list" aria-label="주제 목록"></nav>
-      <label class="mobile-topics">학습 주제 <select class="cu-input" id="topic-picker"></select></label>
     </aside>
     <main id="study" tabindex="-1">
       <div class="page-top"><h1 class="cu-title" id="page-title" tabindex="-1">카드 학습</h1><span id="scope-name">전체 주제</span></div>
